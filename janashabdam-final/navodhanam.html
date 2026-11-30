@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>രാഷ്ട്രീയ ചിന്തകൾ | ജനശബ്ദം</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#050816;
+    color:#fff;
+    font-family:Arial,"Noto Sans Malayalam",sans-serif;
+}
+
+/* HEADER */
+
+header{
+    background:#0b1220;
+    border-bottom:1px solid #263244;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.nav{
+    width:94%;
+    max-width:1200px;
+    margin:auto;
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    color:#fff;
+    text-decoration:none;
+    font-size:25px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#e63946;
+}
+
+nav{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+nav a{
+    color:#cbd5e1;
+    text-decoration:none;
+    font-size:13px;
+}
+
+nav a:hover{
+    color:#fff;
+}
+
+
+/* MAIN */
+
+main{
+    width:94%;
+    max-width:1200px;
+    margin:auto;
+    padding:45px 0 70px;
+}
+
+
+/* HERO */
+
+.hero{
+    padding:40px 25px;
+    margin-bottom:35px;
+}
+
+.hero small{
+    color:#e63946;
+    font-weight:900;
+}
+
+.hero h1{
+    font-size:45px;
+    margin:12px 0;
+}
+
+.hero p{
+    color:#aeb9c5;
+    font-size:17px;
+    line-height:1.8;
+    max-width:850px;
+}
+
+
+/* POLITICAL GRID */
+
+.thinkers{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+
+/* CARD */
+
+.card{
+    background:#101722;
+    border:1px solid #293545;
+    border-radius:22px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#e63946;
+}
+
+
+/* IMAGE */
+
+.card-image{
+    width:100%;
+    height:270px;
+    background:#080c13;
+    overflow:hidden;
+}
+
+.card-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+
+/* CONTENT */
+
+.card-content{
+    padding:23px;
+}
+
+.number{
+    color:#e63946;
+    font-size:13px;
+    font-weight:900;
+}
+
+.card h2{
+    margin:8px 0 15px;
+    font-size:24px;
+}
+
+.role{
+    color:#60a5fa;
+    font-size:13px;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.idea-title{
+    color:#f59e0b;
+    font-size:14px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+
+.idea{
+    color:#e5e7eb;
+    font-size:16px;
+    line-height:1.8;
+}
+
+.description{
+    color:#9da8b5;
+    font-size:14px;
+    line-height:1.7;
+    margin-top:15px;
+}
+
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid #263244;
+    padding:25px 6%;
+    color:#94a3b8;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .thinkers{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .nav{
+        flex-direction:column;
+        padding:15px 0;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+
+    .thinkers{
+        grid-template-columns:1fr;
+    }
+
+    .card-image{
+        height:260px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="nav">
+
+<a href="index.html" class="logo">
+ജന<span>ശബ്ദം</span>
+</a>
+
+<nav>
+
+<a href="index.html">മുഖപേജ്</a>
+<a href="101-nunakal.html">101 നുണകൾ</a>
+<a href="prashnangal.html">പ്രശ്നങ്ങൾ</a>
+<a href="fact-check.html">വസ്തുത പരിശോധന</a>
+<a href="bharanakoodam.html">ഭരണകൂടം</a>
+<a href="vagdanam.html">വാഗ്ദാനം</a>
+<a href="jillakal.html">ജില്ലകൾ</a>
+<a href="bandhapetuka.html">ബന്ധപ്പെടുക</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<section class="hero">
+
+<small>POLITICAL THOUGHTS • 2026</small>
+
+<h1>രാഷ്ട്രീയ ചിന്തകൾ</h1>
+
+<p>
+ലോകത്തെ സ്വാധീനിച്ച രാഷ്ട്രീയ നേതാക്കളും ചിന്തകരും
+മുന്നോട്ടുവച്ച പ്രധാന ആശയങ്ങൾ.
+</p>
+
+</section>
+
+
+<section class="thinkers">
+
+
+<!-- 01 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/che-guevara.jpg"
+     alt="Che Guevara">
+</div>
+
+<div class="card-content">
+
+<span class="number">01</span>
+
+<h2>Che Guevara</h2>
+
+<div class="role">
+വിപ്ലവകാരി • രാഷ്ട്രീയ ചിന്തകൻ
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+അനീതിക്കും ചൂഷണത്തിനുമെതിരെ
+പോരാടുകയും സാമൂഹിക സമത്വത്തിനായി
+നിലകൊള്ളുകയും ചെയ്യണം.
+</div>
+
+<p class="description">
+സാമൂഹിക നീതിയും വിപ്ലവ രാഷ്ട്രീയവും
+അദ്ദേഹത്തിന്റെ ചിന്തകളിലെ പ്രധാന വിഷയങ്ങളായിരുന്നു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 02 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/karl-marx.jpg"
+     alt="Karl Marx">
+</div>
+
+<div class="card-content">
+
+<span class="number">02</span>
+
+<h2>Karl Marx</h2>
+
+<div class="role">
+തത്ത്വചിന്തകൻ • സാമ്പത്തിക ചിന്തകൻ
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+സമ്പത്തും അധികാരവും സമൂഹത്തിലെ
+വിവിധ വർഗ്ഗങ്ങൾക്കിടയിൽ എങ്ങനെ
+വിതരിക്കപ്പെടുന്നു എന്നത് പരിശോധിക്കണം.
+</div>
+
+<p class="description">
+വർഗ്ഗ വ്യത്യാസം, തൊഴിലാളി അവകാശങ്ങൾ,
+സാമ്പത്തിക അസമത്വം എന്നിവ അദ്ദേഹത്തിന്റെ
+ചിന്തകളിലെ പ്രധാന വിഷയങ്ങളായിരുന്നു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 03 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/ambedkar.jpg"
+     alt="B R Ambedkar">
+</div>
+
+<div class="card-content">
+
+<span class="number">03</span>
+
+<h2>B. R. Ambedkar</h2>
+
+<div class="role">
+നിയമജ്ഞൻ • സാമൂഹിക ചിന്തകൻ
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+സമത്വം, സാമൂഹിക നീതി,
+ജനാധിപത്യം എന്നിവ ഉറപ്പാക്കുന്ന
+സമൂഹമാണ് വേണ്ടത്.
+</div>
+
+<p class="description">
+ജാതിവിവേചനത്തിനെതിരായ പോരാട്ടവും
+സാമൂഹിക സമത്വവും അദ്ദേഹത്തിന്റെ
+പ്രധാന ആശയങ്ങളായിരുന്നു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 04 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/nelson-mandela.jpg"
+     alt="Nelson Mandela">
+</div>
+
+<div class="card-content">
+
+<span class="number">04</span>
+
+<h2>Nelson Mandela</h2>
+
+<div class="role">
+നേതാവ് • മനുഷ്യാവകാശ പ്രവർത്തകൻ
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+വിവേചനമില്ലാത്ത ഒരു സമൂഹത്തിൽ
+എല്ലാവർക്കും തുല്യ അവകാശങ്ങൾ
+ഉണ്ടാകണം.
+</div>
+
+<p class="description">
+വർണ്ണവിവേചനത്തിനെതിരായ പോരാട്ടവും
+ദേശീയ ഐക്യവും അദ്ദേഹത്തിന്റെ
+രാഷ്ട്രീയ ജീവിതത്തിലെ പ്രധാന വിഷയങ്ങളായിരുന്നു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 05 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/gandhi.jpg"
+     alt="Mahatma Gandhi">
+</div>
+
+<div class="card-content">
+
+<span class="number">05</span>
+
+<h2>Mahatma Gandhi</h2>
+
+<div class="role">
+സ്വാതന്ത്ര്യ സമര നേതാവ്
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+അഹിംസയും സത്യവും രാഷ്ട്രീയ
+പോരാട്ടത്തിന്റെ മാർഗ്ഗങ്ങളാകാം.
+</div>
+
+<p class="description">
+അഹിംസ, സത്യാഗ്രഹം, സ്വയംഭരണം
+എന്നിവ അദ്ദേഹത്തിന്റെ രാഷ്ട്രീയ
+ചിന്തകളിലെ പ്രധാന ആശയങ്ങളായിരുന്നു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 06 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/martin-luther-king.jpg"
+     alt="Martin Luther King Jr">
+</div>
+
+<div class="card-content">
+
+<span class="number">06</span>
+
+<h2>Martin Luther King Jr.</h2>
+
+<div class="role">
+പൗരാവകാശ നേതാവ്
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+വംശീയ വിവേചനമില്ലാതെ
+എല്ലാവർക്കും തുല്യ അവകാശങ്ങൾ
+ലഭിക്കണം.
+</div>
+
+<p class="description">
+അമേരിക്കയിലെ പൗരാവകാശ പ്രസ്ഥാനത്തിലെ
+പ്രധാന നേതാവായിരുന്നു അദ്ദേഹം.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 07 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/periyar.jpg"
+     alt="Periyar">
+</div>
+
+<div class="card-content">
+
+<span class="number">07</span>
+
+<h2>Periyar E. V. Ramasamy</h2>
+
+<div class="role">
+സാമൂഹിക ചിന്തകൻ • യുക്തിവാദി
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+സാമൂഹിക അസമത്വത്തെയും
+വിവേചനത്തെയും ചോദ്യം ചെയ്യണം.
+</div>
+
+<p class="description">
+യുക്തിവാദം, സാമൂഹിക സമത്വം,
+ജാതിവിരുദ്ധ ചിന്തകൾ എന്നിവ അദ്ദേഹത്തിന്റെ
+പ്രസ്ഥാനത്തിന്റെ പ്രധാന ഭാഗങ്ങളായിരുന്നു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 08 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/rosa-luxemburg.jpg"
+     alt="Rosa Luxemburg">
+</div>
+
+<div class="card-content">
+
+<span class="number">08</span>
+
+<h2>Rosa Luxemburg</h2>
+
+<div class="role">
+രാഷ്ട്രീയ ചിന്തക • സോഷ്യലിസ്റ്റ്
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+തൊഴിലാളികളുടെ പങ്കാളിത്തവും
+ജനാധിപത്യവും രാഷ്ട്രീയത്തിൽ
+പ്രധാനമാണ്.
+</div>
+
+<p class="description">
+തൊഴിലാളി രാഷ്ട്രീയം, ജനാധിപത്യം,
+സോഷ്യലിസ്റ്റ് ചിന്ത എന്നിവയിൽ
+അവർ ശ്രദ്ധ കേന്ദ്രീകരിച്ചു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 09 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/abraham-lincoln.jpg"
+     alt="Abraham Lincoln">
+</div>
+
+<div class="card-content">
+
+<span class="number">09</span>
+
+<h2>Abraham Lincoln</h2>
+
+<div class="role">
+അമേരിക്കൻ പ്രസിഡന്റ്
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+ജനാധിപത്യവും മനുഷ്യരുടെ
+തുല്യ അവകാശങ്ങളും സംരക്ഷിക്കണം.
+</div>
+
+<p class="description">
+അടിമത്തവുമായി ബന്ധപ്പെട്ട രാഷ്ട്രീയ
+സംഘർഷങ്ങളിൽ അദ്ദേഹത്തിന്റെ
+നിലപാട് ചരിത്രപരമായി പ്രധാനമാണ്.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 10 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/jawaharlal-nehru.jpg"
+     alt="Jawaharlal Nehru">
+</div>
+
+<div class="card-content">
+
+<span class="number">10</span>
+
+<h2>Jawaharlal Nehru</h2>
+
+<div class="role">
+ഇന്ത്യൻ നേതാവ് • രാഷ്ട്രീയ ചിന്തകൻ
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+ജനാധിപത്യം, മതനിരപേക്ഷത,
+ശാസ്ത്രീയ ചിന്ത എന്നിവ
+രാജ്യനിർമ്മാണത്തിൽ പ്രധാനമാണ്.
+</div>
+
+<p class="description">
+സ്വതന്ത്ര ഇന്ത്യയുടെ ആദ്യകാല
+രാഷ്ട്രീയ ദിശ നിർണ്ണയിക്കുന്നതിൽ
+അദ്ദേഹത്തിന് വലിയ പങ്കുണ്ടായിരുന്നു.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 11 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/che-guevara-2.jpg"
+     alt="Political thinker">
+</div>
+
+<div class="card-content">
+
+<span class="number">11</span>
+
+<h2>രാഷ്ട്രീയ ചിന്തകൾ</h2>
+
+<div class="role">
+സമൂഹം • നീതി • സമത്വം
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+അധികാരത്തെയും സാമൂഹിക സംവിധാനങ്ങളെയും
+ചോദ്യം ചെയ്യുകയും ജനങ്ങളുടെ
+അവകാശങ്ങളെക്കുറിച്ച് ചിന്തിക്കുകയും ചെയ്യുക.
+</div>
+
+<p class="description">
+രാഷ്ട്രീയ ആശയങ്ങളെ വിമർശനാത്മകമായി
+പരിശോധിക്കുന്നതിനുള്ള ഒരു വിഭാഗം.
+</p>
+
+</div>
+
+</article>
+
+
+<!-- 12 -->
+
+<article class="card">
+
+<div class="card-image">
+<img src="images/political-thinker.jpg"
+     alt="Political thinker">
+</div>
+
+<div class="card-content">
+
+<span class="number">12</span>
+
+<h2>ജനാധിപത്യ ചിന്ത</h2>
+
+<div class="role">
+ജനങ്ങൾ • അവകാശങ്ങൾ • ഉത്തരവാദിത്തം
+</div>
+
+<div class="idea-title">
+പ്രധാന ആശയം
+</div>
+
+<div class="idea">
+ജനാധിപത്യത്തിൽ അധികാരത്തിന്റെ
+ഉറവിടം ജനങ്ങളാണ്; അതിനാൽ
+ചോദ്യവും വിമർശനവും ആവശ്യമാണ്.
+</div>
+
+<p class="description">
+വ്യത്യസ്ത രാഷ്ട്രീയ ആശയങ്ങളെ
+താരതമ്യപ്പെടുത്തി മനസ്സിലാക്കാനുള്ള
+ഒരു പൊതുവായ വിഭാഗം.
+</p>
+
+</div>
+
+</article>
+
+
+</section>
+
+</main>
+
+
+<footer>
+
+<span>© 2026 ജനശബ്ദം</span>
+
+<span>
+തെളിവോടെ ചോദിക്കാം • ഉത്തരവാദിത്തം ആവശ്യപ്പെടാം
+</span>
+
+</footer>
+
+
+</body>
+</html>

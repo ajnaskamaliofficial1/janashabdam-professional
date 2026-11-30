@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ml">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ജില്ലകൾ | ജനശബ്ദം</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+body{
+    background:#050816;
+    color:#f5f7fa;
+}
+
+/* PAGE */
+
+.district-page{
+    max-width:1200px;
+    margin:auto;
+    padding:45px 18px 70px;
+}
+
+.page-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:8px;
+}
+
+.page-subtitle{
+    text-align:center;
+    color:#9da8b5;
+    margin-bottom:30px;
+}
+
+
+/* DATA NOTE */
+
+.data-note{
+    background:#101722;
+    border:1px solid #293545;
+    border-left:4px solid #f28c28;
+    padding:18px 20px;
+    border-radius:15px;
+    line-height:1.7;
+    color:#c2cbd5;
+    margin-bottom:35px;
+}
+
+.data-note strong{
+    color:#fff;
+}
+
+
+/* GRID */
+
+.district-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+
+/* CARD */
+
+.district-card{
+    background:#101722;
+    border:1px solid #293545;
+    border-radius:20px;
+    padding:23px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.district-card:hover{
+    transform:translateY(-5px);
+    border-color:#e63946;
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+}
+
+.district-number{
+    color:#e63946;
+    font-size:12px;
+    font-weight:800;
+}
+
+.district-name{
+    font-size:27px;
+    font-weight:800;
+    margin-top:3px;
+}
+
+.seat-total{
+    color:#8f9baa;
+    font-size:13px;
+    margin-top:3px;
+}
+
+
+/* POLITICAL */
+
+.political-title{
+    margin-top:20px;
+    margin-bottom:12px;
+    color:#aab5c1;
+    font-size:13px;
+    font-weight:700;
+}
+
+.party-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:9px 0;
+}
+
+.party-name{
+    width:55px;
+    font-size:13px;
+    font-weight:800;
+}
+
+.party-seat{
+    width:35px;
+    font-size:13px;
+    color:#cbd3dc;
+}
+
+.bar{
+    flex:1;
+    height:10px;
+    background:#222c38;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar span{
+    display:block;
+    height:100%;
+    border-radius:20px;
+}
+
+
+/* PARTY COLOURS */
+
+.udf{
+    background:#1683ff;
+}
+
+.ldf{
+    background:#e63946;
+}
+
+.bjp{
+    background:#f28c28;
+}
+
+
+/* PROBLEMS */
+
+.problem-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:20px;
+}
+
+.problem{
+    background:#171f2b;
+    border:1px solid #293545;
+    border-radius:20px;
+    padding:6px 10px;
+    font-size:12px;
+    color:#cbd4df;
+}
+
+.district-open{
+    margin-top:18px;
+    color:#ff6972;
+    font-size:13px;
+    font-weight:800;
+}
+
+
+/* FINAL TROLL */
+
+.district-final-troll{
+    max-width:900px;
+    margin:55px auto 0;
+    background:#101722;
+    border:1px solid #e63946;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 20px 55px rgba(0,0,0,.4);
+}
+
+.district-troll-image{
+    width:50%;
+    max-width: 780%;
+    height:auto;
+    display:block;
+    margin: 0 auto;
+    object-fit:contain;
+}
+
+.troll-content{
+    padding:30px 22px;
+    text-align:center;
+}
+
+.troll-label{
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:20px;
+    background:#e63946;
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+}
+
+.troll-content h2{
+    font-size:29px;
+    margin:18px 0 12px;
+}
+
+.troll-content p{
+    color:#d0d7df;
+    font-size:20px;
+}
+
+.bjp-orange{
+    color:#f28c28;
+}
+
+.troll-content h3{
+    font-size:22px;
+    margin-top:20px;
+}
+
+.troll-content small{
+    color:#8f9baa;
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .district-grid{
+        grid-template-columns:1fr;
+    }
+
+    .page-title{
+        font-size:32px;
+    }
+
+    .district-name{
+        font-size:24px;
+    }
+
+    .troll-content h2{
+        font-size:22px;
+    }
+
+    .troll-content p{
+        font-size:17px;
+    }
+
+    .troll-content h3{
+        font-size:18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+<div class="container nav">
+
+<a class="logo" href="index.html">
+ജന<span>ശബ്ദം</span>
+</a>
+
+<nav>
+
+<a href="index.html">മുഖപേജ്</a>
+
+<a href="101-nunakal.html">101 നുണകൾ</a>
+
+<a href="prashnangal.html">ജനങ്ങളുടെ പ്രശ്നങ്ങൾ</a>
+
+<a href="fact-check.html">വസ്തുത പരിശോധന</a>
+
+<a href="jillakal.html">ജില്ലകൾ</a>
+
+<a href="bandhapetuka.html">ബന്ധപ്പെടുക</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+
+<!-- MAIN -->
+
+<main>
+
+<section class="district-page">
+
+
+<h1 class="page-title">
+കേരളത്തിലെ 14 ജില്ലകൾ
+</h1>
+
+<p class="page-subtitle">
+2026 നിയമസഭാ തിരഞ്ഞെടുപ്പ് • ജില്ല തിരിച്ചുള്ള സീറ്റ് ചിത്രം
+</p>
+
+
+<div class="data-note">
+
+<strong>📊 2026 ഡാറ്റ:</strong>
+
+താഴെയുള്ള കണക്കുകൾ 2026 കേരള നിയമസഭാ തിരഞ്ഞെടുപ്പിലെ
+ജില്ല തിരിച്ചുള്ള Assembly seat results ആണ്.
+
+<br>
+
+🔵 UDF &nbsp;&nbsp;
+🔴 LDF &nbsp;&nbsp;
+<span style="color:#f28c28;font-weight:bold;">🟠 NDA</span>
+
+<br>
+
+<small>
+ഇവ vote percentage അല്ല; ഓരോ മുന്നണിക്കും ലഭിച്ച
+Assembly seats ആണ്.
+</small>
+
+</div>
+
+
+
+<div class="district-grid">
+
+
+
+<!-- 01 KASARAGOD -->
+
+<div class="district-card"
+onclick="openDistrict('കാസർകോട്')">
+
+<div class="district-number">01</div>
+
+<div class="district-name">കാസർകോട്</div>
+
+<div class="seat-total">ആകെ 5 സീറ്റുകൾ</div>
+
+<div class="political-title">
+🏛️ 2026 Assembly ചിത്രം
+</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">4</div>
+<div class="bar">
+<span class="udf" style="width:80%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">1</div>
+<div class="bar">
+<span class="ldf" style="width:20%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">💧 കുടിവെള്ളം</span>
+<span class="problem">🏥 ആരോഗ്യം</span>
+</div>
+
+<div class="district-open">
+വിശദാംശങ്ങൾ കാണുക →
+</div>
+
+</div>
+
+
+
+<!-- 02 KANNUR -->
+
+<div class="district-card"
+onclick="openDistrict('കണ്ണൂർ')">
+
+<div class="district-number">02</div>
+
+<div class="district-name">കണ്ണൂർ</div>
+
+<div class="seat-total">ആകെ 11 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">5</div>
+<div class="bar">
+<span class="udf" style="width:45.45%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">6</div>
+<div class="bar">
+<span class="ldf" style="width:54.55%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">💧 വെള്ളക്കെട്ട്</span>
+<span class="problem">🏥 ആരോഗ്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 03 WAYANAD -->
+
+<div class="district-card"
+onclick="openDistrict('വയനാട്')">
+
+<div class="district-number">03</div>
+
+<div class="district-name">വയനാട്</div>
+
+<div class="seat-total">ആകെ 3 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">3</div>
+<div class="bar">
+<span class="udf" style="width:100%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="ldf" style="width:0%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">⛰️ മണ്ണിടിച്ചിൽ</span>
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">🌲 പരിസ്ഥിതി</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 04 KOZHIKODE -->
+
+<div class="district-card"
+onclick="openDistrict('കോഴിക്കോട്')">
+
+<div class="district-number">04</div>
+
+<div class="district-name">കോഴിക്കോട്</div>
+
+<div class="seat-total">ആകെ 13 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">12</div>
+<div class="bar">
+<span class="udf" style="width:92.31%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">1</div>
+<div class="bar">
+<span class="ldf" style="width:7.69%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">🌊 വെള്ളക്കെട്ട്</span>
+<span class="problem">🗑️ മാലിന്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 05 MALAPPURAM -->
+
+<div class="district-card"
+onclick="openDistrict('മലപ്പുറം')">
+
+<div class="district-number">05</div>
+
+<div class="district-name">മലപ്പുറം</div>
+
+<div class="seat-total">ആകെ 16 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">16</div>
+<div class="bar">
+<span class="udf" style="width:100%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="ldf" style="width:0%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">🏥 ആരോഗ്യം</span>
+<span class="problem">🗑️ മാലിന്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 06 PALAKKAD -->
+
+<div class="district-card"
+onclick="openDistrict('പാലക്കാട്')">
+
+<div class="district-number">06</div>
+
+<div class="district-name">പാലക്കാട്</div>
+
+<div class="seat-total">ആകെ 12 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">5</div>
+<div class="bar">
+<span class="udf" style="width:41.67%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">7</div>
+<div class="bar">
+<span class="ldf" style="width:58.33%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">💧 കുടിവെള്ളം</span>
+<span class="problem">🌡️ ചൂട്</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 07 THRISSUR -->
+
+<div class="district-card"
+onclick="openDistrict('തൃശ്ശൂർ')">
+
+<div class="district-number">07</div>
+
+<div class="district-name">തൃശ്ശൂർ</div>
+
+<div class="seat-total">ആകെ 13 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">4</div>
+<div class="bar">
+<span class="udf" style="width:30.77%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">9</div>
+<div class="bar">
+<span class="ldf" style="width:69.23%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">🌊 വെള്ളക്കെട്ട്</span>
+<span class="problem">🗑️ മാലിന്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 08 ERNAKULAM -->
+
+<div class="district-card"
+onclick="openDistrict('എറണാകുളം')">
+
+<div class="district-number">08</div>
+
+<div class="district-name">എറണാകുളം</div>
+
+<div class="seat-total">ആകെ 14 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">14</div>
+<div class="bar">
+<span class="udf" style="width:100%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="ldf" style="width:0%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🚦 ഗതാഗതം</span>
+<span class="problem">🌊 വെള്ളക്കെട്ട്</span>
+<span class="problem">🗑️ മാലിന്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 09 IDUKKI -->
+
+<div class="district-card"
+onclick="openDistrict('ഇടുക്കി')">
+
+<div class="district-number">09</div>
+
+<div class="district-name">ഇടുക്കി</div>
+
+<div class="seat-total">ആകെ 5 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">5</div>
+<div class="bar">
+<span class="udf" style="width:100%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="ldf" style="width:0%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ മലനാട് റോഡ്</span>
+<span class="problem">🌧️ മഴ</span>
+<span class="problem">🌲 പരിസ്ഥിതി</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 10 KOTTAYAM -->
+
+<div class="district-card"
+onclick="openDistrict('കോട്ടയം')">
+
+<div class="district-number">10</div>
+
+<div class="district-name">കോട്ടയം</div>
+
+<div class="seat-total">ആകെ 9 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">9</div>
+<div class="bar">
+<span class="udf" style="width:100%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="ldf" style="width:0%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">💧 വെള്ളം</span>
+<span class="problem">🏥 ആശുപത്രി</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 11 ALAPPUZHA -->
+
+<div class="district-card"
+onclick="openDistrict('ആലപ്പുഴ')">
+
+<div class="district-number">11</div>
+
+<div class="district-name">ആലപ്പുഴ</div>
+
+<div class="seat-total">ആകെ 9 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">6</div>
+<div class="bar">
+<span class="udf" style="width:66.67%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">3</div>
+<div class="bar">
+<span class="ldf" style="width:33.33%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🌊 വെള്ളക്കെട്ട്</span>
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">🗑️ മാലിന്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 12 PATHANAMTHITTA -->
+
+<div class="district-card"
+onclick="openDistrict('പത്തനംതിട്ട')">
+
+<div class="district-number">12</div>
+
+<div class="district-name">പത്തനംതിട്ട</div>
+
+<div class="seat-total">ആകെ 5 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">4</div>
+<div class="bar">
+<span class="udf" style="width:80%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">1</div>
+<div class="bar">
+<span class="ldf" style="width:20%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">0</div>
+<div class="bar">
+<span class="bjp" style="width:0%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">💧 കുടിവെള്ളം</span>
+<span class="problem">🏥 ആരോഗ്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 13 KOLLAM -->
+
+<div class="district-card"
+onclick="openDistrict('കൊല്ലം')">
+
+<div class="district-number">13</div>
+
+<div class="district-name">കൊല്ലം</div>
+
+<div class="seat-total">ആകെ 11 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">8</div>
+<div class="bar">
+<span class="udf" style="width:72.73%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">2</div>
+<div class="bar">
+<span class="ldf" style="width:18.18%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">1</div>
+<div class="bar">
+<span class="bjp" style="width:9.09%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">🌊 വെള്ളപ്പൊക്കം</span>
+<span class="problem">🗑️ മാലിന്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+
+<!-- 14 THIRUVANANTHAPURAM -->
+
+<div class="district-card"
+onclick="openDistrict('തിരുവനന്തപുരം')">
+
+<div class="district-number">14</div>
+
+<div class="district-name">തിരുവനന്തപുരം</div>
+
+<div class="seat-total">ആകെ 14 സീറ്റുകൾ</div>
+
+<div class="political-title">🏛️ 2026 Assembly ചിത്രം</div>
+
+<div class="party-row">
+<div class="party-name">UDF</div>
+<div class="party-seat">7</div>
+<div class="bar">
+<span class="udf" style="width:50%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">LDF</div>
+<div class="party-seat">5</div>
+<div class="bar">
+<span class="ldf" style="width:35.71%"></span>
+</div>
+</div>
+
+<div class="party-row">
+<div class="party-name">NDA</div>
+<div class="party-seat">2</div>
+<div class="bar">
+<span class="bjp" style="width:14.29%"></span>
+</div>
+</div>
+
+<div class="problem-list">
+<span class="problem">🛣️ റോഡ്</span>
+<span class="problem">💧 വെള്ളക്കെട്ട്</span>
+<span class="problem">🗑️ മാലിന്യം</span>
+</div>
+
+<div class="district-open">വിശദാംശങ്ങൾ കാണുക →</div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- FINAL TROLL -->
+
+<section class="district-final-troll">
+
+    <!-- ഇവിടെ നിന്റെ troll image ഇടുക -->
+    <img
+        src="images/district-troll.jpg"
+        alt="ജനശബ്ദം Troll"
+        class="district-troll-image"
+    >
+
+    <div class="troll-content">
+
+
+        <h2>
+            “ഇത് കണ്ടില്ലേ… ഇങ്ങനെയാണ് കേരളം!”
+        </h2>
+
+        <p>
+            എന്നിട്ടും എന്തുകൊണ്ട്
+            <strong class="bjp-orange">BJP</strong>
+            കേരളം ഭരിക്കുന്നു?
+        </p>
+
+        <h3>
+            “പൂക്കി കേരളത്തെ സങ്കികൾക്ക് വിറ്റോ?”
+        </h3>
+
+        <small>
+            — പരിഹാസ ചോദ്യം
+        </small>
+
+    </div>
+
+</section>
+
+
+</section>
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container footer-row">
+
+<span>
+© <span data-year></span> ജനശബ്ദം
+</span>
+
+<span>
+തെളിവോടെ ചോദിക്കാം • ഉത്തരവാദിത്തം ആവശ്യപ്പെടാം
+</span>
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+function openDistrict(district){
+
+    window.location.href =
+    "district.html?district=" +
+    encodeURIComponent(district);
+
+}
+
+</script>
+
+
+<script src="js/script.js"></script>
+
+</body>
+
+</html>

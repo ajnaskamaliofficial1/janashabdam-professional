@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ജില്ലാ റിപ്പോർട്ട് | ജനശബ്ദം</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#050816;
+    color:#fff;
+    font-family:Arial,"Noto Sans Malayalam",sans-serif;
+}
+
+header{
+    background:#0b1220;
+    border-bottom:1px solid #263244;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.nav{
+    width:94%;
+    max-width:1200px;
+    margin:auto;
+    min-height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    color:#fff;
+    text-decoration:none;
+    font-size:25px;
+    font-weight:900;
+}
+
+.logo span{
+    color:#e63946;
+}
+
+nav{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+nav a{
+    color:#cbd5e1;
+    text-decoration:none;
+    font-size:13px;
+}
+
+nav a:hover{
+    color:#fff;
+}
+
+main{
+    width:94%;
+    max-width:1200px;
+    margin:auto;
+    padding:40px 0 70px;
+}
+
+.hero{
+    text-align:center;
+    padding:45px 20px;
+    background:#101722;
+    border:1px solid #293545;
+    border-radius:25px;
+    margin-bottom:35px;
+}
+
+.hero small{
+    color:#e63946;
+    font-weight:900;
+}
+
+.hero h1{
+    font-size:42px;
+    margin:12px 0;
+}
+
+.hero p{
+    color:#aeb9c5;
+    line-height:1.7;
+}
+
+.district-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.district-card{
+    background:#101722;
+    border:1px solid #293545;
+    border-radius:20px;
+    padding:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.district-card:hover{
+    transform:translateY(-5px);
+    border-color:#e63946;
+}
+
+.number{
+    color:#e63946;
+    font-size:13px;
+    font-weight:900;
+}
+
+.district-card h2{
+    margin:8px 0;
+    font-size:21px;
+}
+
+.district-card p{
+    color:#9da8b5;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.open{
+    display:inline-block;
+    margin-top:10px;
+    color:#60a5fa;
+    font-size:13px;
+    font-weight:700;
+}
+
+#report{
+    display:none;
+    margin-top:40px;
+}
+
+.report-hero{
+    background:#101722;
+    border:1px solid #e63946;
+    border-radius:25px;
+    padding:35px 20px;
+    text-align:center;
+}
+
+.report-hero h2{
+    font-size:38px;
+    margin:10px 0;
+}
+
+.report-hero p{
+    color:#aeb9c5;
+}
+
+.section-buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:25px;
+}
+
+.section-btn{
+    border:1px solid #293545;
+    background:#101722;
+    color:#fff;
+    padding:18px 12px;
+    border-radius:16px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.section-btn:hover{
+    border-color:#e63946;
+    transform:translateY(-3px);
+}
+
+.section-btn.active{
+    background:#1c2b45;
+    border-color:#e63946;
+}
+
+.detail{
+    background:#101722;
+    border:1px solid #293545;
+    border-radius:25px;
+    overflow:hidden;
+    margin-top:25px;
+}
+
+.detail-head{
+    padding:25px;
+}
+
+.detail-head small{
+    color:#e63946;
+    font-weight:900;
+}
+
+.detail-head h2{
+    font-size:30px;
+    margin:8px 0;
+}
+
+.detail-head p{
+    color:#aeb9c5;
+    line-height:1.7;
+}
+
+.detail-image{
+    width:100%;
+    height:520px;
+    object-fit:cover;
+    display:block;
+    background:#080c13;
+}
+
+.info{
+    padding:25px;
+}
+
+.info h3{
+    margin-top:0;
+}
+
+.info p{
+    color:#b8c2cd;
+    line-height:1.8;
+}
+
+.back{
+    display:block;
+    width:max-content;
+    margin:30px auto 0;
+    background:#e63946;
+    color:white;
+    padding:12px 20px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:800;
+}
+
+@media(max-width:900px){
+
+    .nav{
+        flex-direction:column;
+        padding:15px 0;
+    }
+
+    nav{
+        justify-content:center;
+    }
+
+    .district-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .section-buttons{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:550px){
+
+    .hero h1{
+        font-size:31px;
+    }
+
+    .district-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-buttons{
+        grid-template-columns:1fr;
+    }
+
+    .report-hero h2{
+        font-size:30px;
+    }
+
+    .detail-image{
+        height:320px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="nav">
+
+<a href="index.html" class="logo">
+ജന<span>ശബ്ദം</span>
+</a>
+
+<nav>
+
+<a href="index.html">മുഖപേജ്</a>
+<a href="101-nunakal.html">101 നുണകൾ</a>
+<a href="prashnangal.html">പ്രശ്നങ്ങൾ</a>
+<a href="fact-check.html">വസ്തുത പരിശോധന</a>
+<a href="jillakal.html">ജില്ലകൾ</a>
+<a href="bandhapetuka.html">ബന്ധപ്പെടുക</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<section class="hero">
+
+<small>2026 • KERALA</small>
+
+<h1>കേരളത്തിലെ 14 ജില്ലകൾ</h1>
+
+<p>
+ഓരോ ജില്ലയുടെയും റോഡ്, കുടിവെള്ളം,
+ആരോഗ്യം, 2026 Assembly എന്നിവ പരിശോധിക്കാം.
+</p>
+
+</section>
+
+
+<div class="district-grid">
+
+
+<div class="district-card" onclick="openDistrict('thiruvananthapuram')">
+<span class="number">01</span>
+<h2>തിരുവനന്തപുരം</h2>
+<p>തിരുവനന്തപുരം ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('kollam')">
+<span class="number">02</span>
+<h2>കൊല്ലം</h2>
+<p>കൊല്ലം ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('pathanamthitta')">
+<span class="number">03</span>
+<h2>പത്തനംതിട്ട</h2>
+<p>പത്തനംതിട്ട ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('alappuzha')">
+<span class="number">04</span>
+<h2>ആലപ്പുഴ</h2>
+<p>ആലപ്പുഴ ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('kottayam')">
+<span class="number">05</span>
+<h2>കോട്ടയം</h2>
+<p>കോട്ടയം ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('idukki')">
+<span class="number">06</span>
+<h2>ഇടുക്കി</h2>
+<p>ഇടുക്കി ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('ernakulam')">
+<span class="number">07</span>
+<h2>എറണാകുളം</h2>
+<p>എറണാകുളം ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('thrissur')">
+<span class="number">08</span>
+<h2>തൃശ്ശൂർ</h2>
+<p>തൃശ്ശൂർ ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('palakkad')">
+<span class="number">09</span>
+<h2>പാലക്കാട്</h2>
+<p>പാലക്കാട് ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('malappuram')">
+<span class="number">10</span>
+<h2>മലപ്പുറം</h2>
+<p>മലപ്പുറം ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('kozhikode')">
+<span class="number">11</span>
+<h2>കോഴിക്കോട്</h2>
+<p>കോഴിക്കോട് ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('wayanad')">
+<span class="number">12</span>
+<h2>വയനാട്</h2>
+<p>വയനാട് ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('kannur')">
+<span class="number">13</span>
+<h2>കണ്ണൂർ</h2>
+<p>കണ്ണൂർ ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+<div class="district-card" onclick="openDistrict('kasaragod')">
+<span class="number">14</span>
+<h2>കാസർകോട്</h2>
+<p>കാസർകോട് ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ</p>
+<span class="open">റിപ്പോർട്ട് കാണുക →</span>
+</div>
+
+
+</div>
+
+
+<section id="report">
+
+
+<div class="report-hero">
+
+<small id="districtNumber">
+ജില്ല 01
+</small>
+
+<h2 id="districtName">
+തിരുവനന്തപുരം
+</h2>
+
+<p>
+2026 • ജില്ലാ റിപ്പോർട്ട്
+</p>
+
+</div>
+
+
+<div class="section-buttons">
+
+<button
+id="roadBtn"
+class="section-btn"
+onclick="showSection('road')">
+
+🛣️ റോഡ്
+
+</button>
+
+
+<button
+id="waterBtn"
+class="section-btn"
+onclick="showSection('water')">
+
+💧 കുടിവെള്ളം
+
+</button>
+
+
+<button
+id="healthBtn"
+class="section-btn"
+onclick="showSection('health')">
+
+🏥 ആരോഗ്യം
+
+</button>
+
+
+<button
+id="assemblyBtn"
+class="section-btn"
+onclick="showSection('assembly')">
+
+🏛️ 2026 Assembly
+
+</button>
+
+</div>
+
+
+<div class="detail">
+
+
+<div class="detail-head">
+
+<small id="sectionLabel">
+ROAD REPORT
+</small>
+
+<h2 id="sectionTitle">
+റോഡുകളുടെ അവസ്ഥ
+</h2>
+
+<p id="sectionIntro">
+ജില്ലയിലെ പ്രധാന വിഷയങ്ങൾ.
+</p>
+
+</div>
+
+
+<img
+id="sectionImage"
+class="detail-image"
+src=""
+alt="District image"
+>
+
+
+<div class="info">
+
+<h3 id="infoTitle">
+🛣️ റോഡ് പരിശോധന
+</h3>
+
+<p id="sectionText">
+ജില്ലയിലെ റോഡ് സംബന്ധമായ വിവരങ്ങൾ ഇവിടെ കാണാം.
+</p>
+
+</div>
+
+
+</div>
+
+
+<a href="#" onclick="closeDistrict();return false;" class="back">
+← എല്ലാ ജില്ലകളും
+</a>
+
+
+</section>
+
+
+</main>
+
+
+<script>
+
+
+/* =====================================================
+   14 DISTRICTS
+===================================================== */
+
+const districts = {
+
+
+thiruvananthapuram:{
+    number:"01",
+    name:"തിരുവനന്തപുരം",
+    folder:"thiruvananthapuram",
+    roadText:"തിരുവനന്തപുരം ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"തിരുവനന്തപുരം ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"തിരുവനന്തപുരം ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"തിരുവനന്തപുരം ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+kollam:{
+    number:"02",
+    name:"കൊല്ലം",
+    folder:"kollam",
+    roadText:"കൊല്ലം ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"കൊല്ലം ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"കൊല്ലം ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"കൊല്ലം ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+pathanamthitta:{
+    number:"03",
+    name:"പത്തനംതിട്ട",
+    folder:"pathanamthitta",
+    roadText:"പത്തനംതിട്ട ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"പത്തനംതിട്ട ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"പത്തനംതിട്ട ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"പത്തനംതിട്ട ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+alappuzha:{
+    number:"04",
+    name:"ആലപ്പുഴ",
+    folder:"alappuzha",
+    roadText:"ആലപ്പുഴ ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"ആലപ്പുഴ ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"ആലപ്പുഴ ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"ആലപ്പുഴ ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+kottayam:{
+    number:"05",
+    name:"കോട്ടയം",
+    folder:"kottayam",
+    roadText:"കോട്ടയം ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"കോട്ടയം ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"കോട്ടയം ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"കോട്ടയം ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+idukki:{
+    number:"06",
+    name:"ഇടുക്കി",
+    folder:"idukki",
+    roadText:"ഇടുക്കി ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"ഇടുക്കി ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"ഇടുക്കി ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"ഇടുക്കി ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+ernakulam:{
+    number:"07",
+    name:"എറണാകുളം",
+    folder:"ernakulam",
+    roadText:"എറണാകുളം ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"എറണാകുളം ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"എറണാകുളം ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"എറണാകുളം ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+thrissur:{
+    number:"08",
+    name:"തൃശ്ശൂർ",
+    folder:"thrissur",
+    roadText:"തൃശ്ശൂർ ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"തൃശ്ശൂർ ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"തൃശ്ശൂർ ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"തൃശ്ശൂർ ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+palakkad:{
+    number:"09",
+    name:"പാലക്കാട്",
+    folder:"palakkad",
+    roadText:"പാലക്കാട് ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"പാലക്കാട് ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"പാലക്കാട് ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"പാലക്കാട് ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+malappuram:{
+    number:"10",
+    name:"മലപ്പുറം",
+    folder:"malappuram",
+    roadText:"മലപ്പുറം ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"മലപ്പുറം ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"മലപ്പുറം ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"മലപ്പുറം ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+kozhikode:{
+    number:"11",
+    name:"കോഴിക്കോട്",
+    folder:"kozhikode",
+    roadText:"കോഴിക്കോട് ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"കോഴിക്കോട് ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"കോഴിക്കോട് ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"കോഴിക്കോട് ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+wayanad:{
+    number:"12",
+    name:"വയനാട്",
+    folder:"wayanad",
+    roadText:"വയനാട് ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"വയനാട് ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"വയനാട് ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"വയനാട് ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+kannur:{
+    number:"13",
+    name:"കണ്ണൂർ",
+    folder:"kannur",
+    roadText:"കണ്ണൂർ ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"കണ്ണൂർ ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"കണ്ണൂർ ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"കണ്ണൂർ ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+},
+
+
+kasaragod:{
+    number:"14",
+    name:"കാസർകോട്",
+    folder:"kasaragod",
+    roadText:"കാസർകോട് ജില്ലയിലെ റോഡുകളുടെ അവസ്ഥ സംബന്ധിച്ച വിവരങ്ങൾ.",
+    waterText:"കാസർകോട് ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    healthText:"കാസർകോട് ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.",
+    assemblyText:"കാസർകോട് ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ."
+}
+
+};
+
+
+/* =====================================================
+   CURRENT DISTRICT
+===================================================== */
+
+let currentDistrict = null;
+
+
+/* =====================================================
+   OPEN DISTRICT
+===================================================== */
+
+function openDistrict(id){
+
+    const data = districts[id];
+
+    if(!data){
+        return;
+    }
+
+    currentDistrict = id;
+
+    document.getElementById("report")
+        .style.display = "block";
+
+    document.getElementById("districtNumber")
+        .textContent = "ജില്ല " + data.number;
+
+    document.getElementById("districtName")
+        .textContent = data.name;
+
+    showSection("road");
+
+    document.getElementById("report")
+        .scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+}
+
+
+/* =====================================================
+   SHOW SECTION
+===================================================== */
+
+function showSection(type){
+
+    const data = districts[currentDistrict];
+
+    if(!data){
+        return;
+    }
+
+    const image =
+        document.getElementById("sectionImage");
+
+    const title =
+        document.getElementById("sectionTitle");
+
+    const intro =
+        document.getElementById("sectionIntro");
+
+    const text =
+        document.getElementById("sectionText");
+
+
+    if(type === "road"){
+
+        title.textContent =
+            "🛣️ റോഡുകളുടെ അവസ്ഥ";
+
+        intro.textContent =
+            data.name +
+            " ജില്ലയിലെ റോഡുകളുടെ നിലവാരം സംബന്ധിച്ച വിവരങ്ങൾ.";
+
+        text.textContent =
+            data.roadText;
+
+        image.src =
+            "images/" +
+            data.folder +
+            "-road.jpg";
+
+        image.alt =
+            data.name + " റോഡ്";
+
+    }
+
+
+    else if(type === "water"){
+
+        title.textContent =
+            "💧 കുടിവെള്ള പ്രശ്നങ്ങൾ";
+
+        intro.textContent =
+            data.name +
+            " ജില്ലയിലെ കുടിവെള്ളവുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.";
+
+        text.textContent =
+            data.waterText;
+
+        image.src =
+            "images/" +
+            data.folder +
+            "-water.jpg";
+
+        image.alt =
+            data.name + " കുടിവെള്ളം";
+
+    }
+
+
+    else if(type === "health"){
+
+        title.textContent =
+            "🏥 ആരോഗ്യ മേഖല";
+
+        intro.textContent =
+            data.name +
+            " ജില്ലയിലെ ആരോഗ്യ മേഖലയുമായി ബന്ധപ്പെട്ട വിവരങ്ങൾ.";
+
+        text.textContent =
+            data.healthText;
+
+        image.src =
+            "images/" +
+            data.folder +
+            "-health.jpg";
+
+        image.alt =
+            data.name + " ആരോഗ്യ മേഖല";
+
+    }
+
+
+    else if(type === "assembly"){
+
+        title.textContent =
+            "🏛️ 2026 Assembly ചിത്രം";
+
+        intro.textContent =
+            data.name +
+            " ജില്ലയിലെ 2026 Assembly സംബന്ധിച്ച വിവരങ്ങൾ.";
+
+        text.textContent =
+            data.assemblyText;
+
+        image.src =
+            "images/" +
+            data.folder +
+            "-assembly.jpg";
+
+        image.alt =
+            data.name + " 2026 Assembly";
+
+    }
+
+
+    /* Active button */
+
+    document
+        .querySelectorAll(".section-btn")
+        .forEach(function(button){
+
+            button.classList.remove("active");
+
+        });
+
+
+    if(type === "road"){
+
+        document
+            .getElementById("roadBtn")
+            .classList.add("active");
+
+    }
+
+
+    if(type === "water"){
+
+        document
+            .getElementById("waterBtn")
+            .classList.add("active");
+
+    }
+
+
+    if(type === "health"){
+
+        document
+            .getElementById("healthBtn")
+            .classList.add("active");
+
+    }
+
+
+    if(type === "assembly"){
+
+        document
+            .getElementById("assemblyBtn")
+            .classList.add("active");
+
+    }
+
+}
+
+
+/* =====================================================
+   CLOSE DISTRICT
+===================================================== */
+
+function closeDistrict(){
+
+    document.getElementById("report")
+        .style.display = "none";
+
+    currentDistrict = null;
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

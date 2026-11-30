@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="ml">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>101 നുണകൾ | ജനശബ്ദം</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+
+    /* =========================
+       101 NUNAKAL PAGE
+    ========================= */
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .fact-card {
+      background: #101722;
+      border: 1px solid #293545;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.25s ease;
+    }
+
+    .fact-card:hover {
+      transform: translateY(-5px);
+      border-color: #e63946;
+      box-shadow: 0 15px 35px rgba(0,0,0,.25);
+    }
+
+    .fact-image {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+      display: block;
+      background: #171f2b;
+    }
+
+    .image-placeholder {
+      width: 100%;
+      height: 210px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(230,57,70,.22),
+          transparent 60%
+        ),
+        #111823;
+      color: #8f9bab;
+      text-align: center;
+    }
+
+    .image-placeholder span {
+      font-size: 38px;
+    }
+
+    .image-placeholder small {
+      margin-top: 5px;
+    }
+
+    .fact-content {
+      padding: 22px;
+    }
+
+    .fact-number {
+      color: #ff6972;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .fact-card h2 {
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 8px 0 15px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .check {
+      background: #172638;
+      color: #83bfff;
+    }
+
+    .partial {
+      background: #3a3012;
+      color: #ffd45c;
+    }
+
+    .verified {
+      background: #12351f;
+      color: #6ee890;
+    }
+
+    .statement {
+      background: #171f2b;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 12px 0;
+      color: #d8dee7;
+    }
+
+    .statement b {
+      color: #ff6972;
+    }
+
+    .evidence {
+      background: #0b1119;
+      border-left: 4px solid #e63946;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      color: #c3ccd7;
+    }
+
+    .evidence b {
+      color: #fff;
+    }
+
+    .source {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #9ca8b6;
+      line-height: 1.7;
+    }
+
+    .source a {
+      color: #ff6972;
+      text-decoration: underline;
+    }
+
+
+    /* =========================
+       TROLL SECTION
+    ========================= */
+
+    .more-troll {
+      margin-top: 40px;
+      padding: 40px 25px;
+      text-align: center;
+
+      border: 1px solid #e63946;
+      border-radius: 22px;
+
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(230,57,70,.18),
+          transparent 65%
+        ),
+        #101722;
+
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+    }
+
+    .more-troll .emoji {
+      font-size: 45px;
+      margin-bottom: 5px;
+    }
+
+    .more-troll h2 {
+      font-size: 29px;
+      margin: 5px 0 10px;
+    }
+
+    .more-troll p {
+      color: #aeb8c5;
+      margin: 4px 0;
+    }
+
+    .more-troll strong {
+      color: #ff6972;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:800px) {
+
+      .fact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fact-image,
+      .image-placeholder {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+
+    }
+
+    @media(max-width:500px) {
+
+      .fact-content {
+        padding: 18px;
+      }
+
+      .fact-card h2 {
+        font-size: 19px;
+      }
+
+      .more-troll h2 {
+        font-size: 24px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+  <div class="container nav">
+
+    <a class="logo" href="index.html">
+      ജന<span>ശബ്ദം</span>
+    </a>
+
+    <button class="menu" aria-label="മെനു">
+      ☰
+    </button>
+
+    <nav>
+
+      <a href="index.html">
+        മുഖപേജ്
+      </a>
+
+      <a href="101-nunakal.html">
+        101 നുണകൾ
+      </a>
+
+      <a href="prashnangal.html">
+        ജനങ്ങളുടെ പ്രശ്നങ്ങൾ
+      </a>
+
+      <a href="fact-check.html">
+        വസ്തുത പരിശോധന
+      </a>
+
+      <a href="navodhanam.html">
+        നവോത്ഥാനം
+      </a>
+
+      <a href="jillakal.html">
+        ജില്ലകൾ
+      </a>
+
+      <a href="bandhapetuka.html">
+        ബന്ധപ്പെടുക
+      </a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main>
+
+  <div class="container page">
+
+
+    <div class="tag">
+      മാധ്യമ പ്രസ്താവനകൾ • തെളിവ് പരിശോധന
+    </div>
+
+
+    <h1>
+      101 നുണകൾ
+    </h1>
+
+
+    <p class="page-intro">
+
+      മാധ്യമങ്ങളോട് പറഞ്ഞ പ്രധാന പ്രസ്താവനകളും
+      പ്രഖ്യാപനങ്ങളും ഇവിടെ പരിശോധിക്കുന്നു.
+
+      <br><br>
+
+      <strong>
+        പ്രസ്താവന → തെളിവ് → നിലവസ്ഥ → Source
+      </strong>
+
+      എന്ന രീതിയിലാണ് ഓരോ വിഷയവും അവതരിപ്പിക്കുന്നത്.
+
+    </p>
+
+
+    <div class="notice">
+
+      <b>📌 ഞങ്ങളുടെ പരിശോധനാ രീതി</b>
+
+      <br><br>
+
+      തെളിവില്ലാതെ ഒരു വ്യക്തിയുടെയോ സർക്കാരിന്റെയോ
+      പ്രസ്താവനയെ “നുണ” എന്ന് വിധിക്കില്ല.
+
+      <br><br>
+
+      ഔദ്യോഗിക രേഖകൾ, സർക്കാർ കണക്കുകൾ,
+      നിയമസഭാ രേഖകൾ, ഉത്തരവുകൾ,
+      വിശ്വസനീയമായ മാധ്യമ റിപ്പോർട്ടുകൾ എന്നിവ
+      പരിശോധിച്ച ശേഷമാണ് വിലയിരുത്തൽ.
+
+    </div>
+
+
+
+    <!-- =========================
+         12 CARDS
+    ========================= -->
+
+    <div class="fact-grid">
+
+
+
+      <!-- CARD 01 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-01.jpg"
+          alt="KSRTC സൗജന്യ യാത്ര"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>🚌</span>
+
+          <small>
+            fact-01.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #01 • KSRTC
+          </div>
+
+          <h2>
+            സ്ത്രീകൾക്ക് KSRTC സൗജന്യ യാത്ര
+          </h2>
+
+          <span class="status verified">
+            പ്രഖ്യാപനം / പരിശോധന
+          </span>
+
+          <div class="statement">
+
+            <b>മാധ്യമങ്ങളോട് പറഞ്ഞത്:</b>
+
+            <br><br>
+
+            സ്ത്രീകൾക്ക് KSRTC ബസുകളിൽ
+            സൗജന്യ യാത്ര നൽകാനുള്ള പ്രഖ്യാപനം.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 പരിശോധിക്കേണ്ട തെളിവ്:</b>
+
+            <br>
+
+            സർക്കാർ ഉത്തരവ്, പദ്ധതി ആരംഭിച്ച തീയതി,
+            യഥാർത്ഥമായി യാത്ര ചെയ്തവരുടെ എണ്ണം
+            എന്നിവ പരിശോധിക്കണം.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.onmanorama.com/news/kerala/2026/05/18/kerala-cabinet-decisions-satheesan-women-free-bus-travel-asha-elderly-live.amp.html"
+              target="_blank"
+            >
+              Onmanorama
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 02 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-02.jpg"
+          alt="ASHA പ്രവർത്തകർ"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>👩‍⚕️</span>
+
+          <small>
+            fact-02.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #02 • ASHA
+          </div>
+
+          <h2>
+            ASHA പ്രവർത്തകരുടെ honorarium വർധിപ്പിക്കൽ
+          </h2>
+
+          <span class="status verified">
+            പ്രഖ്യാപിച്ചു
+          </span>
+
+          <div class="statement">
+
+            <b>മാധ്യമങ്ങളോട് പറഞ്ഞത്:</b>
+
+            <br><br>
+
+            ASHA workers-ന്റെ honorarium
+            വർധിപ്പിക്കുമെന്ന് പ്രഖ്യാപിച്ചു.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 തെളിവ്:</b>
+
+            <br>
+
+            പ്രഖ്യാപിച്ച തുകയും യഥാർത്ഥമായി
+            ലഭിച്ച തുകയും സർക്കാർ രേഖകളിലൂടെ
+            പരിശോധിക്കണം.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.newindianexpress.com/amp/story/states/kerala/2026/May/18/newly-formed-kerala-cabinet-clears-free-ksrtc-travel-for-women-asha-pay-hike"
+              target="_blank"
+            >
+              New Indian Express
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 03 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-03.jpg"
+          alt="മുതിർന്ന പൗരന്മാർ"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>👴</span>
+
+          <small>
+            fact-03.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #03 • SENIOR CITIZENS
+          </div>
+
+          <h2>
+            മുതിർന്ന പൗരന്മാർക്കായി പ്രത്യേക വകുപ്പ്
+          </h2>
+
+          <span class="status check">
+            പുരോഗതി പരിശോധിക്കണം
+          </span>
+
+          <div class="statement">
+
+            <b>പ്രഖ്യാപനം:</b>
+
+            <br><br>
+
+            മുതിർന്ന പൗരന്മാരുടെ ക്ഷേമത്തിനായി
+            പ്രത്യേക സംവിധാനം / വകുപ്പ് രൂപീകരിക്കാനുള്ള
+            പ്രഖ്യാപനം.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 തെളിവ്:</b>
+
+            <br>
+
+            സർക്കാർ ഉത്തരവ്, department structure,
+            budget allocation എന്നിവ പരിശോധിക്കണം.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.onmanorama.com/news/kerala/2026/05/18/what-happens-to-press-conferences-when-satheesan-replaces-pinarayi-as-cm.html"
+              target="_blank"
+            >
+              Onmanorama
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 04 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-04.jpg"
+          alt="Frontline workers"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>👩‍🏫</span>
+
+          <small>
+            fact-04.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #04 • FRONTLINE WORKERS
+          </div>
+
+          <h2>
+            frontline workers-ന് wage hike
+          </h2>
+
+          <span class="status partial">
+            ഭാഗികമായി പ്രഖ്യാപിച്ചു
+          </span>
+
+          <div class="statement">
+
+            <b>പ്രഖ്യാപനം:</b>
+
+            <br><br>
+
+            ASHA, Anganwadi തുടങ്ങിയ frontline
+            workers-ന്റെ honorarium / wages
+            വർധിപ്പിക്കാനുള്ള നടപടികൾ.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 പരിശോധിക്കേണ്ടത്:</b>
+
+            <br>
+
+            പ്രഖ്യാപിച്ച വർധനയും നിലവിൽ
+            ലഭിക്കുന്ന തുകയും താരതമ്യം ചെയ്യണം.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.keralakaumudi.com/en/news/KERALA/GENERAL/free-ksrtc-travel-for-women-from-june-15-udf-government-fulfils-promise-1749188"
+              target="_blank"
+            >
+              Kerala Kaumudi
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 05 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-05.jpg"
+          alt="Silver economy"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>📈</span>
+
+          <small>
+            fact-05.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #05 • SILVER ECONOMY
+          </div>
+
+          <h2>
+            കേരളത്തെ Silver Economy ആക്കുക
+          </h2>
+
+          <span class="status check">
+            പുരോഗതി പരിശോധിക്കണം
+          </span>
+
+          <div class="statement">
+
+            <b>മാധ്യമങ്ങളോട് പറഞ്ഞത്:</b>
+
+            <br><br>
+
+            മുതിർന്ന പൗരന്മാരുടെ പങ്കാളിത്തവും
+            സാമ്പത്തിക അവസരങ്ങളും വർധിപ്പിക്കുന്ന
+            Silver Economy ആശയം മുന്നോട്ട് കൊണ്ടുപോകും.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 പരിശോധിക്കേണ്ടത്:</b>
+
+            <br>
+
+            പദ്ധതികൾ, budget allocation,
+            beneficiaries, നടപ്പാക്കിയ
+            പദ്ധതികളുടെ എണ്ണം എന്നിവ.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.keralakaumudi.com/en/kerala/general/%E2%80%98election-promises-will-be-executed-despite-financial-crisis%E2%80%99-kerala-to-be-changed-into-silver-economy-says-v-d-satheesan-1758540"
+              target="_blank"
+            >
+              Kerala Kaumudi
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 06 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-06.jpg"
+          alt="New Kerala"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>🏙️</span>
+
+          <small>
+            fact-06.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #06 • NEW KERALA
+          </div>
+
+          <h2>
+            “New Kerala” നിർമ്മിക്കുക
+          </h2>
+
+          <span class="status check">
+            പുരോഗതി പരിശോധിക്കണം
+          </span>
+
+          <div class="statement">
+
+            <b>പ്രഖ്യാപനം:</b>
+
+            <br><br>
+
+            വിദ്യാഭ്യാസം, ആരോഗ്യം,
+            infrastructure, economy എന്നിവയിൽ
+            പരിഷ്കാരങ്ങളിലൂടെ പുതിയ കേരളം
+            നിർമ്മിക്കുക.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 പരിശോധിക്കേണ്ടത്:</b>
+
+            <br>
+
+            ഓരോ പ്രഖ്യാപനത്തിനും measurable target,
+            budget, completed projects എന്നിവ.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://timesofindia.indiatimes.com/city/thiruvananthapuram/udf-govt-committed-to-build-a-new-kerala-says-chief-minister-v-d-satheesan/articleshow/131511262.cms"
+              target="_blank"
+            >
+              Times of India
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 07 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-07.jpg"
+          alt="Kerala ports"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>⚓</span>
+
+          <small>
+            fact-07.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #07 • PORT HUB
+          </div>
+
+          <h2>
+            കേരളത്തെ Maritime / Port Hub ആക്കുക
+          </h2>
+
+          <span class="status check">
+            ദീർഘകാല പദ്ധതി
+          </span>
+
+          <div class="statement">
+
+            <b>മാധ്യമങ്ങളോട് പറഞ്ഞത്:</b>
+
+            <br><br>
+
+            കേരളത്തിലെ ports തമ്മിൽ ബന്ധിപ്പിച്ച്
+            maritime-based development വർധിപ്പിക്കുക.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 പരിശോധിക്കേണ്ടത്:</b>
+
+            <br>
+
+            cargo movement, investment,
+            പുതിയ projects, jobs എന്നിവ.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.newindianexpress.com/amp/story/states/kerala/2026/Jun/08/blue-economy-offers-kerala-infinite-opportunities-cm-satheesan"
+              target="_blank"
+            >
+              New Indian Express
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 08 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-08.jpg"
+          alt="Kerala airport"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>✈️</span>
+
+          <small>
+            fact-08.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #08 • AVIATION HUB
+          </div>
+
+          <h2>
+            കേരളത്തെ Aviation Hub ആക്കുക
+          </h2>
+
+          <span class="status check">
+            പുരോഗതി പരിശോധിക്കണം
+          </span>
+
+          <div class="statement">
+
+            <b>പ്രഖ്യാപനം:</b>
+
+            <br><br>
+
+            airport expansion ഉൾപ്പെടെയുള്ള
+            പദ്ധതികളിലൂടെ കേരളത്തെ aviation hub
+            ആക്കാനുള്ള ശ്രമങ്ങൾ.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 പരിശോധിക്കേണ്ടത്:</b>
+
+            <br>
+
+            passenger capacity, flights,
+            airport expansion, investment
+            എന്നിവയുടെ data.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://timesofindia.indiatimes.com/city/thiruvananthapuram/udf-govt-committed-to-build-a-new-kerala-says-chief-minister-v-d-satheesan/articleshow/131511262.cms"
+              target="_blank"
+            >
+              Times of India
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 09 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-09.jpg"
+          alt="High Speed Rail"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>🚄</span>
+
+          <small>
+            fact-09.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #09 • HIGH SPEED RAIL
+          </div>
+
+          <h2>
+            High Speed Rail വീണ്ടും പഠിക്കും
+          </h2>
+
+          <span class="status check">
+            പുതിയ പഠനം
+          </span>
+
+          <div class="statement">
+
+            <b>മാധ്യമങ്ങളോട് പറഞ്ഞത്:</b>
+
+            <br><br>
+
+            നിലവിലെ proposal അതേ രൂപത്തിൽ
+            നടപ്പാക്കില്ലെന്നും പുതിയ study
+            നടത്തുമെന്നും അറിയിച്ചു.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 തെളിവ്:</b>
+
+            <br>
+
+            Expert committee report,
+            പുതിയ study, final decision
+            എന്നിവ പരിശോധിക്കണം.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://news.keralakaumudi.com/en/kerala/general/high-speed-rail-expert-committee-says-it-should-not-be-implemented-in-its-present-form-cm-announces-fresh-study-1779347"
+              target="_blank"
+            >
+              Kerala Kaumudi
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 10 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-10.jpg"
+          alt="കേരളത്തിലെ നിക്ഷേപം"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>💰</span>
+
+          <small>
+            fact-10.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #10 • INVESTMENT
+          </div>
+
+          <h2>
+            കേരളത്തിലേക്ക് പുതിയ നിക്ഷേപം കൊണ്ടുവരും
+          </h2>
+
+          <span class="status check">
+            പുരോഗതി പരിശോധിക്കണം
+          </span>
+
+          <div class="statement">
+
+            <b>പ്രഖ്യാപനം:</b>
+
+            <br><br>
+
+            investment വർധിപ്പിക്കുകയും MSME sector
+            ശക്തിപ്പെടുത്തുകയും economic growth
+            കൊണ്ടുവരികയും ചെയ്യുമെന്ന് അറിയിച്ചു.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 പരിശോധിക്കേണ്ടത്:</b>
+
+            <br>
+
+            പുതിയ investment amount,
+            MSME registrations,
+            jobs created, completed projects
+            എന്നിവ.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://timesofindia.indiatimes.com/city/kochi/breaking-convention-is-the-biggest-challenge-kerala-chief-minister-v-d-satheesans-exclusive-interview-with-toi/articleshow/132622427.cms"
+              target="_blank"
+            >
+              Times of India
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 11 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-11.jpg"
+          alt="ഓണക്കിറ്റ്"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>🎁</span>
+
+          <small>
+            fact-11.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #11 • ഓണക്കിറ്റ്
+          </div>
+
+          <h2>
+            ഓണക്കിറ്റ് വിതരണം —
+            പ്രഖ്യാപനവും യാഥാർത്ഥ്യവും
+          </h2>
+
+          <span class="status partial">
+            വിതരണം പരിശോധിക്കണം
+          </span>
+
+          <div class="statement">
+
+            <b>പ്രഖ്യാപനം:</b>
+
+            <br><br>
+
+            അർഹരായ AAY / മഞ്ഞ റേഷൻ കാർഡ്
+            കുടുംബങ്ങൾക്കും ക്ഷേമ സ്ഥാപനങ്ങൾക്കും
+            സൗജന്യ ഓണക്കിറ്റ് വിതരണം ചെയ്യുമെന്ന് അറിയിച്ചു.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>🔎 ചോദ്യം:</b>
+
+            <br>
+
+            പ്രഖ്യാപിച്ച തീയതിക്കുള്ളിൽ
+            മുഴുവൻ അർഹർക്കും കിറ്റ് ലഭിച്ചോ?
+
+            <br><br>
+
+            ജില്ല അടിസ്ഥാനത്തിലുള്ള
+            വിതരണം, stock, beneficiary data
+            എന്നിവ പരിശോധിക്കണം.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.manoramaonline.com/news/latest-news/2026/07/27/kerala-government-onam-kit-distribution-supplyco-aay-ration-card.html"
+              target="_blank"
+            >
+              Manorama Online
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+
+      <!-- CARD 12 -->
+
+      <article class="fact-card">
+
+        <img
+          src="images/fact-12.jpg"
+          alt="വെള്ളപ്പൊക്ക ദുരിതാശ്വാസം"
+          class="fact-image"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+
+        <div class="image-placeholder">
+
+          <span>🌧️</span>
+
+          <small>
+            fact-12.jpg
+          </small>
+
+        </div>
+
+
+        <div class="fact-content">
+
+          <div class="fact-number">
+            #12 • വെള്ളപ്പൊക്ക ദുരിതാശ്വാസം
+          </div>
+
+          <h2>
+            വെള്ളപ്പൊക്ക സമയത്ത്
+            ജനങ്ങൾക്ക് മതിയായ സഹായം ലഭിച്ചോ?
+          </h2>
+
+          <span class="status check">
+            പരിശോധന തുടരുന്നു
+          </span>
+
+          <div class="statement">
+
+            <b>വിമർശനം:</b>
+
+            <br><br>
+
+            ശക്തമായ മഴയും വെള്ളപ്പൊക്കവും ഉണ്ടായപ്പോൾ
+            ദുരിതാശ്വാസ ക്യാമ്പുകളിലെ ഭക്ഷണം,
+            വെള്ളം, മരുന്ന്, ഏകോപനം തുടങ്ങിയവയിൽ
+            വീഴ്ച ഉണ്ടായെന്ന വിമർശനം ഉയർന്നു.
+
+          </div>
+
+          <div class="evidence">
+
+            <b>📊 പരിശോധിക്കേണ്ടത്:</b>
+
+            <br>
+
+            എത്ര relief camps പ്രവർത്തിച്ചു?
+
+            <br>
+
+            എത്ര പേർക്ക് സഹായം ലഭിച്ചു?
+
+            <br>
+
+            എവിടെയാണ് സഹായം വൈകിയത്?
+
+            <br>
+
+            ഏത് ഉദ്യോഗസ്ഥരാണ് ഉത്തരവാദികൾ?
+
+            <br><br>
+
+            ഈ കണക്കുകൾ പരിശോധിച്ച ശേഷമേ
+            അന്തിമ verdict നൽകാവൂ.
+
+          </div>
+
+          <div class="source">
+
+            Source:
+
+            <a
+              href="https://www.newindianexpress.com/states/kerala/2026/Aug/04/flood-situation-under-control-says-kerala-cm-satheesan"
+              target="_blank"
+            >
+              New Indian Express
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         TROLL SECTION
+    ========================= -->
+
+    <div class="more-troll">
+
+      <div class="emoji">
+        📕
+      </div>
+
+      <h2>
+        12 വരെ മാത്രമെന്ന് കരുതിയോ?
+      </h2>
+
+      <p>
+        ഇതൊക്കെ <strong>ട്രെയിലർ</strong> മാത്രം...
+      </p>
+
+      <p>
+        ബാക്കി <strong>89</strong> കൂടി വരാനുണ്ട്! 🔥
+      </p>
+
+      <p style="margin-top:15px;">
+
+        <strong>
+          101 നുണകൾ — തുടരും...
+        </strong>
+
+      </p>
+
+    </div>
+
+
+  </div>
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="container footer-row">
+
+    <span>
+      © <span data-year></span> ജനശബ്ദം
+    </span>
+
+    <span>
+      തെളിവോടെ ചോദിക്കാം • ഉത്തരവാദിത്തം ആവശ്യപ്പെടാം
+    </span>
+
+  </div>
+
+</footer>
+
+
+
+<script src="js/script.js"></script>
+
+
+</body>
+
+</html>
